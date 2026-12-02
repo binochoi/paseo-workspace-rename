@@ -1,0 +1,1 @@
+{ "id": "workspace-rename", "name": "Workspace rename", "requirements": { "paseo": ">=0.18.0" } }
