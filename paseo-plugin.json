@@ -2,7 +2,17 @@
   "id": "workspace-rename",
   "name": "Workspace rename",
   "requirements": {
-    "paseo": ">=0.18.0"
+    "paseo": ">=0.18.2"
   },
-  "description": "Rename the current workspace from the sidebar or with Ctrl+R."
+  "description": "Rename the open workspace with Ctrl+R.",
+  "translations": {
+    "ko": {
+      "name": "워크스페이스 이름 바꾸기",
+      "description": "Ctrl+R로 열린 워크스페이스 이름을 바꿉니다."
+    }
+  },
+  "media": [
+    "assets/screenshot.png",
+    "assets/demo.mp4"
+  ]
 }

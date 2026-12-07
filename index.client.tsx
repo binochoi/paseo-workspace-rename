@@ -1,6 +1,7 @@
 import type { PluginClientContext } from "@getpaseo/plugin/client";
 import { Rename } from "./client/rename";
+import { text } from "./client/text";
 
 export default function contribute(client: PluginClientContext) {
-  return client.addSidebarFooterItem({ id: "rename", title: "워크스페이스 이름 바꾸기 (⌃R)", Component: Rename });
+  return client.addSidebarFooterItem({ id: "rename", title: text.message("menu"), Component: Rename });
 }

@@ -1,7 +1,8 @@
-import { usePaseo, useWorkspace, type PluginSidebarItemProps } from "@getpaseo/plugin/client";
+import { usePaseo, useTranslation, useWorkspace, type PluginSidebarItemProps } from "@getpaseo/plugin/client";
 import { Modal, TextInput, useToast } from "@getpaseo/plugin/client/ui";
 import { useEffect, useState } from "react";
 import { Pressable, Text } from "react-native";
+import { text } from "./text";
 import { onRenameKey } from "./web";
 
 type Theme = PluginSidebarItemProps["theme"];
@@ -16,6 +17,7 @@ export function Rename({ theme, host }: PluginSidebarItemProps) {
 function RenameModal({ id, theme, close }: { id: string; theme: Theme; close: () => void }) {
   const paseo = usePaseo();
   const toast = useToast();
+  const { t } = useTranslation(text);
   const old = useWorkspace(id, (w) => w.name) ?? "";
   const [name, setName] = useState(old);
   const [busy, setBusy] = useState(false);
@@ -30,18 +32,18 @@ function RenameModal({ id, theme, close }: { id: string; theme: Theme; close: ()
       await paseo.workspaces.ref(id).setTitle(next);
       close();
     } catch (e) {
-      toast.error(`이름을 바꾸지 못했습니다. ${e instanceof Error ? e.message : e}`);
+      toast.error(t("failed", { reason: e instanceof Error ? e.message : String(e) }));
       setBusy(false);
     }
   }
 
   return (
-    <Modal title="워크스페이스 이름 바꾸기" open onOpenChange={(open) => !open && close()}>
+    <Modal title={t("title")} open onOpenChange={(open) => !open && close()}>
       <Modal.Content>
         <TextInput
           autoFocus
           selectTextOnFocus
-          accessibilityLabel="새 이름"
+          accessibilityLabel={t("label")}
           value={name}
           onChangeText={setName}
           onSubmitEditing={save}
@@ -66,7 +68,7 @@ function RenameModal({ id, theme, close }: { id: string; theme: Theme; close: ()
             opacity: off ? 0.5 : 1,
           }}
         >
-          <Text style={{ color: theme.colors.accentForeground }}>저장</Text>
+          <Text style={{ color: theme.colors.accentForeground }}>{t("save")}</Text>
         </Pressable>
       </Modal.Content>
     </Modal>
