@@ -1,13 +1,29 @@
 {
-  "name": "workspace-rename",
-  "private": true,
-  "version": "0.0.0",
-  "scripts": { "typecheck": "tsc --noEmit" },
+  "name": "@binochoi/paseo-workspace-rename",
+  "version": "0.1.0",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "devDependencies": {
     "@getpaseo/plugin": "^0.18.0",
     "@types/react": "^19.0.0",
     "react-native": "*",
     "typescript": "^5.9.3",
     "zod": "^4.4.3"
-  }
+  },
+  "description": "Rename the current workspace from the sidebar or with Ctrl+R.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/binochoi/paseo-workspace-rename.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "paseo-plugin.json",
+    "LICENSE",
+    "index.client.tsx",
+    "client/"
+  ]
 }

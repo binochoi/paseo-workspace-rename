@@ -1,1 +1,8 @@
-{ "id": "workspace-rename", "name": "Workspace rename", "requirements": { "paseo": ">=0.18.0" } }
+{
+  "id": "workspace-rename",
+  "name": "Workspace rename",
+  "requirements": {
+    "paseo": ">=0.18.0"
+  },
+  "description": "Rename the current workspace from the sidebar or with Ctrl+R."
+}
