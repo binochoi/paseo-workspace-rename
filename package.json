@@ -1,5 +1,5 @@
 {
-  "name": "@binochoi/paseo-workspace-rename",
+  "name": "paseo-workspace-rename",
   "version": "0.1.0",
   "scripts": {
     "typecheck": "tsc --noEmit"
